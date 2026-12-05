@@ -11,6 +11,7 @@ Esta copia de `docker/build-push-action` conserva la función del proyecto: conv
 | M03 | Pipeline reproducible que prueba y utiliza esta misma acción | `.github/workflows/idsm41-ci.yml` | Lint, tipos, pruebas, bundle, Dockerfile y ejecución de contenedor |
 | M04 | Revisor asistido por Gemini con salida validada | `scripts/ai-review.mjs` | Pruebas con respuestas controladas y errores del proveedor |
 | M05 | Trazabilidad y mantenimiento documentado | Este documento y `MANTENIMIENTO_IDSM41.md` | SHA de origen, rama, resultados y artefactos |
+| M06 | Aislamiento de las pruebas frente al SHA real de GitHub Actions | `__tests__/setup.unit.ts` | Reproducción de nueve fallos con GITHUB_SHA y posterior aprobación |
 
 El origen de la copia es el commit `701ce7f32c417b7cd6138a18eb2da89f834fa296`. La rama de trabajo es `mejoras/automatizacion-ia`. Las sugerencias del informe de análisis son propuestas: esta implementación no afirma que se hayan realizado todas. Se eligió un cambio acotado de diagnóstico y una infraestructura verificable para ampliarlo.
 
@@ -69,6 +70,8 @@ La API recibe el diff de este repositorio público y devuelve un objeto JSON. La
 La secuencia local registrada fue: 42 pruebas originales aprobadas; 47 pruebas tras agregar los cinco casos, con dos fallos esperados en el mensaje anterior; después del cambio y del revisor, 68 pruebas aprobadas. El fallo intermedio es evidencia de una prueba que distingue el comportamiento anterior del corregido. Las pruebas de Gemini usan datos controlados, no llamadas reales.
 
 Los resultados de GitHub Actions deben consultarse en el run asociado al commit de implementación. Un YAML presente en el repositorio no equivale a una ejecución aprobada. El informe adjunto registra los enlaces, estados y limitaciones observados.
+
+La primera ejecución Linux detectó nueve fallos en los casos heredados de contexto Git. La causa se reprodujo localmente al definir `GITHUB_SHA`: el toolkit fija el contexto al commit del evento y los fixtures esperaban la rama `master`. Se aisló `GITHUB_SHA` en el entorno de pruebas, sin cambiar el comportamiento de producción. También se conserva el reporte legible en los logs además del JSON para facilitar futuros diagnósticos.
 
 ## Fuentes generales
 

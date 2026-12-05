@@ -28,7 +28,7 @@ jobs:
       - name: Lint
         run: yarn lint
       - name: Regression tests
-        run: yarn test --reporter=json --outputFile=artifacts/tests.json
+        run: yarn test --reporter=default --reporter=json --outputFile=artifacts/tests.json
       - name: TypeScript
         run: yarn exec tsc --noEmit
       - name: Rebuild action and check committed distribution

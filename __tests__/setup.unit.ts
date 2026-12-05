@@ -18,6 +18,8 @@ process.env = Object.assign({}, process.env, {
   TEMP: tmpDir,
   GITHUB_REPOSITORY: 'docker/build-push-action',
   GITHUB_REF: 'refs/heads/master',
+  // Branch-context fixtures must not inherit the real CI event commit.
+  GITHUB_SHA: '',
   GITHUB_RUN_ID: '123456789',
   GITHUB_RUN_ATTEMPT: '1',
   GITHUB_EVENT_PATH: githubEventPath,
