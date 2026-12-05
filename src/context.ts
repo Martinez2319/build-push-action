@@ -137,7 +137,7 @@ async function getBuildArgs(inputs: Inputs, context: string, toolkit: Toolkit): 
   });
   if (inputs.call) {
     if (!(await toolkit.buildx.versionSatisfies('>=0.15.0'))) {
-      throw new Error(`Buildx >= 0.15.0 is required to use the call flag.`);
+      throw new Error("The 'call' input requires Docker Buildx >= 0.15.0. Update Docker Buildx with docker/setup-buildx-action or remove the 'call' input.");
     }
     args.push('--call', inputs.call);
   }

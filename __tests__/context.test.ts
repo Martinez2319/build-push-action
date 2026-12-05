@@ -130,6 +130,40 @@ describe('getArgs', () => {
     process.env = originalEnv;
   });
 
+  test.each(['0.14.0', '0.14.1'])("explains how to recover when 'call' is unavailable on Buildx %s", async version => {
+    setInput('context', '.');
+    setInput('call', 'check');
+    for (const name of ['load', 'no-cache', 'push', 'pull']) {
+      setInput(name, 'false');
+    }
+    vi.spyOn(Buildx.prototype, 'version').mockResolvedValue(version);
+    const context = await loadContextModule();
+    await expect(context.getArgs(await context.getInputs(), new Toolkit())).rejects.toThrow("The 'call' input requires Docker Buildx >= 0.15.0. Update Docker Buildx with docker/setup-buildx-action or remove the 'call' input.");
+  });
+
+  test.each(['0.15.0', '0.29.0'])("preserves the 'call' argument on supported Buildx %s", async version => {
+    setInput('context', '.');
+    setInput('call', 'check');
+    for (const name of ['load', 'no-cache', 'push', 'pull']) {
+      setInput(name, 'false');
+    }
+    vi.spyOn(Buildx.prototype, 'version').mockResolvedValue(version);
+    const context = await loadContextModule();
+    const args = await context.getArgs(await context.getInputs(), new Toolkit());
+    expect(args.slice(args.indexOf('--call'), args.indexOf('--call') + 2)).toEqual(['--call', 'check']);
+  });
+
+  test('does not require Buildx 0.15 when call is absent', async () => {
+    setInput('context', '.');
+    for (const name of ['load', 'no-cache', 'push', 'pull']) {
+      setInput(name, 'false');
+    }
+    vi.spyOn(Buildx.prototype, 'version').mockResolvedValue('0.14.1');
+    const context = await loadContextModule();
+    const args = await context.getArgs(await context.getInputs(), new Toolkit());
+    expect(args).not.toContain('--call');
+  });
+
   // prettier-ignore
   test.each([
     [

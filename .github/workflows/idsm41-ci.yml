@@ -1,0 +1,67 @@
+name: IDSM41 - Validacion e imagen real
+
+on:
+  push:
+    branches: ['master', 'mejoras/**']
+    paths-ignore: ['docs/**', '*.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: idsm41-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: yarn install --immutable
+      - name: Lint
+        run: yarn lint
+      - name: Regression tests
+        run: yarn test --reporter=json --outputFile=artifacts/tests.json
+      - name: TypeScript
+        run: yarn exec tsc --noEmit
+      - name: Rebuild action and check committed distribution
+        run: |
+          yarn build
+          git diff --exit-code -- dist/
+      - uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
+      - name: Validate demo Dockerfile with this action
+        uses: ./
+        with:
+          context: ./examples/demo
+          call: check
+      - name: Build and load demo with this action
+        id: image
+        uses: ./
+        with:
+          context: ./examples/demo
+          load: true
+          tags: idsm41/build-push-demo:test
+      - name: Execute the built container and capture evidence
+        env:
+          IMAGE_ID: ${{ steps.image.outputs.imageid }}
+          IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
+        run: |
+          mkdir -p artifacts
+          docker run --rm idsm41/build-push-demo:test | tee artifacts/container-output.txt
+          grep -Fx 'Build Push Action IDSM41: imagen construida y ejecutada correctamente.' artifacts/container-output.txt
+          printf 'imageid=%s\ndigest=%s\n' "$IMAGE_ID" "$IMAGE_DIGEST" > artifacts/image.txt
+          docker buildx version > artifacts/buildx-version.txt
+          docker image inspect idsm41/build-push-demo:test > artifacts/image-inspect.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: idsm41-evidence-${{ github.run_id }}
+          path: artifacts/
+          retention-days: 30
