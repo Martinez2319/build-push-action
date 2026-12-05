@@ -1,0 +1,77 @@
+{
+  "repository": "Martinez2319/build-push-action",
+  "branch": "mejoras/automatizacion-ia",
+  "source_base_sha": "701ce7f32c417b7cd6138a18eb2da89f834fa296",
+  "validated_code_sha": "a5673c4336ab16fab67fd10fa1b9912ddc0704dd",
+  "run_url": "https://github.com/Martinez2319/build-push-action/actions/runs/47539363105",
+  "run_id": 47539363105,
+  "job_id": 145733932562,
+  "conclusion": "success",
+  "failed_run_id": 47539145748,
+  "evidence_artifact_id": 15940921918,
+  "test_history": {
+    "baseline": {
+      "numTotalTests": 42,
+      "numPassedTests": 42,
+      "numFailedTests": 0,
+      "success": true
+    },
+    "red_regression": {
+      "numTotalTests": 47,
+      "numPassedTests": 45,
+      "numFailedTests": 2,
+      "success": false
+    },
+    "first_linux_ci": {
+      "numTotalTests": 68,
+      "numPassedTests": 59,
+      "numFailedTests": 9,
+      "success": false
+    },
+    "final_linux_ci": {
+      "numTotalTests": 68,
+      "numPassedTests": 68,
+      "numFailedTests": 0,
+      "success": true
+    }
+  },
+  "checks": {
+    "Set up job": "success",
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": "success",
+    "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38": "success",
+    "Run corepack enable": "success",
+    "Run yarn install --immutable": "success",
+    "Lint": "success",
+    "Regression tests": "success",
+    "TypeScript": "success",
+    "Rebuild action and check committed distribution": "success",
+    "Run docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e": "success",
+    "Validate demo Dockerfile with this action": "success",
+    "Build and load demo with this action": "success",
+    "Execute the built container and capture evidence": "success",
+    "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f": "success",
+    "Post Build and load demo with this action": "success",
+    "Post Validate demo Dockerfile with this action": "success",
+    "Post Run docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e": "success",
+    "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38": "success",
+    "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": "success",
+    "Complete job": "success"
+  },
+  "container_output": "Build Push Action IDSM41: imagen construida y ejecutada correctamente.",
+  "image_outputs": "imageid=sha256:8aa8b054c9111304e23f976a1f10857f720bfdfe03697843236002da3c6292ce\ndigest=sha256:8aa8b054c9111304e23f976a1f10857f720bfdfe03697843236002da3c6292ce",
+  "buildx_version": "github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+  "gemini": {
+    "status": "prepared_not_connected",
+    "unit_tests": "mocked_provider_responses",
+    "real_api_call": false
+  },
+  "limits": [
+    "No registry publication",
+    "No production deployment",
+    "No merge to master",
+    "Local Docker Desktop did not complete validation"
+  ],
+  "report_pages": 51,
+  "report_pdf_sha256": "198e23a01e70a8b7a71ca99bd26aaa045f7d1e1b4c5cce8c9d0a5d7aca9de342",
+  "capture_sha256": "8dca45e7e21fd581fcf89e0bd76e3705f536e81af384ea395c944a3f89043674"
+}
