@@ -25,6 +25,12 @@ El commit de código comprobado es `a5673c4336ab16fab67fd10fa1b9912ddc0704dd`. L
 
 ## Repetir las comprobaciones
 
+En Windows, abrir `Ejecutar_Proyecto.bat` para comprobar lint, tipos, las 68 pruebas y la compilación, y después construir y ejecutar el contenedor de ejemplo mediante Docker CLI. Se requieren Node.js 24, Corepack y Docker Desktop con su motor funcionando. La ventana conserva los errores para poder leerlos. Desde una terminal, `Ejecutar_Proyecto.bat --sin-pausa` permite ejecutarlo sin esperar una tecla al terminar.
+
+La demostración local escribe su estado en `artifacts/local-demo.json` y, si el contenedor se ejecuta, su mensaje en `artifacts/local-container-output.txt`. El BAT no recupera ni copia el secreto de Gemini: su conexión se verifica en GitHub Actions. La ejecución de la acción como `uses: ./` se comprueba en el workflow de CI.
+
+En la ejecución local del 7 de diciembre de 2026 se aprobaron lint, tipos, las 68 pruebas y la compilación. El contenedor no pudo ejecutarse: Docker Desktop mostró `Virtualization support not detected` y `Engine stopped`, y la consulta al motor agotó el tiempo de espera. Este resultado local no sustituye la ejecución de contenedor aprobada en GitHub Actions.
+
 ```sh
 corepack enable
 yarn install --immutable
