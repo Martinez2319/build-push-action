@@ -28,7 +28,7 @@ Requisitos: Git, Node.js 24 y Corepack. Docker con Buildx se necesita para la pr
 ```sh
 git clone https://github.com/Martinez2319/build-push-action.git
 cd build-push-action
-git checkout mejoras/automatizacion-ia
+git checkout configuracion/gemini
 corepack enable
 yarn install --immutable
 yarn lint
@@ -67,11 +67,17 @@ La API recibe el diff de este repositorio público y devuelve un objeto JSON. La
 
 ## Evidencia e interpretación
 
-La secuencia local registrada fue: 42 pruebas originales aprobadas; 47 pruebas tras agregar los cinco casos, con dos fallos esperados en el mensaje anterior; después del cambio y del revisor, 68 pruebas aprobadas. El fallo intermedio es evidencia de una prueba que distingue el comportamiento anterior del corregido. Las pruebas de Gemini usan datos controlados, no llamadas reales.
+La secuencia local registrada fue: 42 pruebas originales aprobadas; 47 pruebas tras agregar los cinco casos, con dos fallos esperados en el mensaje anterior; después del cambio y del revisor, 68 pruebas aprobadas. El fallo intermedio distingue el comportamiento anterior del corregido. Las pruebas unitarias de Gemini usan datos controlados; la conexión real se comprobó por separado con el workflow de conexión.
 
 Los resultados de GitHub Actions deben consultarse en el run asociado al commit de implementación. Un YAML presente en el repositorio no equivale a una ejecución aprobada. El informe adjunto registra los enlaces, estados y limitaciones observados.
 
 La primera ejecución Linux detectó nueve fallos en los casos heredados de contexto Git. La causa se reprodujo localmente al definir `GITHUB_SHA`: el toolkit fija el contexto al commit del evento y los fixtures esperaban la rama `master`. Se aisló `GITHUB_SHA` en el entorno de pruebas, sin cambiar el comportamiento de producción. También se conserva el reporte legible en los logs además del JSON para facilitar futuros diagnósticos.
+
+## Demostraciones locales y edición actualizada
+
+`Ejecutar_Proyecto.bat` reúne lint, tipos, las 68 pruebas, compilación y demostración de consola. `Ver_Ejemplo.bat` construye y abre la [tienda de ejemplo](../examples/tienda/README.md). La tienda calcula pedidos mediante un servidor dentro de Docker y valida cantidades; no realiza ventas ni utiliza Gemini. Ambas demostraciones se ejecutan mediante Docker CLI, y se distinguen del uso de la acción en el workflow de CI.
+
+El entorno Windows se recuperó instalando WSL 3.0.5, habilitando sus componentes y reiniciando. La ejecución posterior fue aprobada. El [informe actualizado](Implementacion_Docker_Actualizada.pdf) incorpora la recuperación, los BAT, la conexión real de Gemini y capturas de los pedidos. Los resultados locales se conservan en `docs/evidencias/local-demo.json`, `web-example.json` y `web-api-checks.json`.
 
 ## Fuentes generales
 

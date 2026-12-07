@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-07T08:25:00.381Z",
+  "status": "success",
+  "steps": [
+    {
+      "command": "docker info --format {{.ServerVersion}}",
+      "exitCode": 0,
+      "errorCode": null
+    },
+    {
+      "command": "docker buildx build --load --tag idsm41/build-push-demo:local ./examples/demo",
+      "exitCode": 0,
+      "errorCode": null
+    },
+    {
+      "command": "docker run --rm idsm41/build-push-demo:local",
+      "exitCode": 0,
+      "errorCode": null
+    }
+  ]
+}

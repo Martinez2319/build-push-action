@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-07T11:21:12.548Z",
+  "containerId": "c16b8108168b3b517b5b096163687852fffdc43a007d630551fd3b000274fd5b",
+  "imageId": "sha256:20e0f55d566771f08810cb5f69e3c4fe08d566de9709b4f3fca5c14aee3e833d",
+  "url": "http://127.0.0.1:62552",
+  "status": "success",
+  "verification": {
+    "quantities": [
+      1,
+      2,
+      0
+    ],
+    "expectedTotal": 97,
+    "actualTotal": 97,
+    "container": "c16b8108168b"
+  }
+}

@@ -19,7 +19,7 @@ Esta ejecución demuestra conectividad, acceso al modelo, generación y aceptaci
 
 La respuesta señaló una supuesta falta de pruebas de regresión. Esa conclusión no se acepta: la solicitud contenía únicamente el fragmento de código, y las cinco pruebas de regresión ya existen en `__tests__/context.test.ts`. Además, el requisito de Buildx 0.15.0 ya existía; la mejora realizada amplía su diagnóstico. Esta diferencia confirma que cada sugerencia debe contrastarse con el repositorio completo y los resultados de CI.
 
-Las 68 pruebas de la implementación y la construcción y ejecución real del contenedor están respaldadas por el run anterior enlazado en el LEEME. La prueba de conexión no volvió a ejecutar esa batería. El PDF entregado anteriormente describe el estado inicial sin conexión; este documento registra la activación posterior.
+Las 68 pruebas de la implementación y la construcción y ejecución real del contenedor están respaldadas por el run anterior enlazado en el LEEME. La prueba de conexión no volvió a ejecutar esa batería. El [informe actualizado](Implementacion_Docker_Actualizada.pdf) integra esta activación y las demostraciones locales; las ediciones anteriores documentan el estado inicial.
 
 ## Repetición
 

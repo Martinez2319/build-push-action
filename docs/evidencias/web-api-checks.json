@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-12-07T12:10:50.2341756Z",
+  "checks": [
+    {
+      "response": {
+        "items": [
+          {
+            "id": "cafe",
+            "name": "Café de la casa",
+            "price": 49,
+            "quantity": 1,
+            "amount": 49
+          },
+          {
+            "id": "pan",
+            "name": "Pan artesanal",
+            "price": 24,
+            "quantity": 2,
+            "amount": 48
+          },
+          {
+            "id": "galletas",
+            "name": "Galletas de avena",
+            "price": 35,
+            "quantity": 0,
+            "amount": 0
+          }
+        ],
+        "total": 97,
+        "currency": "MXN",
+        "container": "c16b8108168b"
+      },
+      "httpStatus": 200,
+      "quantities": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "response": {
+        "items": [
+          {
+            "id": "cafe",
+            "name": "Café de la casa",
+            "price": 49,
+            "quantity": 2,
+            "amount": 98
+          },
+          {
+            "id": "pan",
+            "name": "Pan artesanal",
+            "price": 24,
+            "quantity": 2,
+            "amount": 48
+          },
+          {
+            "id": "galletas",
+            "name": "Galletas de avena",
+            "price": 35,
+            "quantity": 0,
+            "amount": 0
+          }
+        ],
+        "total": 146,
+        "currency": "MXN",
+        "container": "c16b8108168b"
+      },
+      "httpStatus": 200,
+      "quantities": [
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "response": {
+        "error": "Usa cantidades enteras entre 0 y 20."
+      },
+      "httpStatus": 400,
+      "quantities": [
+        -1,
+        2,
+        0
+      ]
+    }
+  ],
+  "url": "http://127.0.0.1:62552"
+}

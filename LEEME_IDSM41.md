@@ -14,14 +14,16 @@ Esta rama contiene la implementación y documentación del proyecto de automatiz
 
 ## Documentación
 
-- [Informe profesional en PDF](docs/Implementacion_Docker_Automatizacion_IDSM41.pdf)
+Para ver una aplicación funcionando en el navegador, abrir `Ver_Ejemplo.bat`. Construye y ejecuta una [tienda de demostración](examples/tienda/README.md) dentro de Docker y permite calcular pedidos ficticios. Es un ejemplo local adicional; no sustituye la ejecución de la acción en GitHub ni la revisión con Gemini.
+
+- [Informe profesional actualizado en PDF](docs/Implementacion_Docker_Actualizada.pdf)
 - [Alcance, instalación y arquitectura](docs/IMPLEMENTACION_IDSM41.md)
 - [Mantenimiento y responsabilidades de revisión](docs/MANTENIMIENTO_IDSM41.md)
 - [Conexión real con Gemini y límites de la prueba](docs/CONEXION_GEMINI.md)
 - [Resultado registrado y límites de la evidencia](docs/evidencias/resultado.json)
 - [Captura real del run](docs/evidencias/github-run-capture.png)
 
-El commit de código comprobado es `a5673c4336ab16fab67fd10fa1b9912ddc0704dd`. Los commits posteriores de documentación no representan una nueva ejecución funcional. El primer run fallido se conserva en el historial y se explica en el informe.
+El commit del CI principal comprobado es `a5673c4336ab16fab67fd10fa1b9912ddc0704dd`. La conexión con Gemini se ejecutó sobre `710464821e392f36dd1a42c691323868c5928048`, en `configuracion/gemini`. El informe actualizado distingue esos resultados de las demostraciones locales añadidas. El primer run fallido se conserva en el historial.
 
 ## Repetir las comprobaciones
 
@@ -29,7 +31,7 @@ En Windows, abrir `Ejecutar_Proyecto.bat` para comprobar lint, tipos, las 68 pru
 
 La demostración local escribe su estado en `artifacts/local-demo.json` y, si el contenedor se ejecuta, su mensaje en `artifacts/local-container-output.txt`. El BAT no recupera ni copia el secreto de Gemini: su conexión se verifica en GitHub Actions. La ejecución de la acción como `uses: ./` se comprueba en el workflow de CI.
 
-En la ejecución local del 7 de diciembre de 2026 se aprobaron lint, tipos, las 68 pruebas y la compilación. El contenedor no pudo ejecutarse: Docker Desktop mostró `Virtualization support not detected` y `Engine stopped`, y la consulta al motor agotó el tiempo de espera. Este resultado local no sustituye la ejecución de contenedor aprobada en GitHub Actions.
+La primera ejecución local del 7 de diciembre de 2026 encontró el motor detenido y WSL ausente. Tras habilitar los componentes de Windows, instalar WSL 3.0.5 y reiniciar, Docker 29.7.2 respondió y el BAT completó las 68 pruebas, la compilación y la ejecución real del contenedor. La tienda también quedó comprobada en el navegador con totales de $97 y $146 MXN y una cantidad negativa rechazada con HTTP 400. Estas demostraciones usan Docker CLI; el uso de la acción se comprobó en el runner de GitHub.
 
 ```sh
 corepack enable

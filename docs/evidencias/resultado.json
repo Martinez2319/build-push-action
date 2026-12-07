@@ -61,17 +61,65 @@
   "image_outputs": "imageid=sha256:8aa8b054c9111304e23f976a1f10857f720bfdfe03697843236002da3c6292ce\ndigest=sha256:8aa8b054c9111304e23f976a1f10857f720bfdfe03697843236002da3c6292ce",
   "buildx_version": "github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
   "gemini": {
-    "status": "prepared_not_connected",
-    "unit_tests": "mocked_provider_responses",
-    "real_api_call": false
+    "status": "real_connection_verified",
+    "unit_tests": "21 mocked provider tests",
+    "real_api_call": true,
+    "model": "gemini-4-hydrogen",
+    "run_id": 47773609131,
+    "validated_code_sha": "710464821e392f36dd1a42c691323868c5928048",
+    "scope": "src/context.ts excerpt; not a complete pull request",
+    "response_structure": "valid",
+    "finding_evaluation": "missing-tests finding rejected; regression tests already exist"
   },
   "limits": [
     "No registry publication",
     "No production deployment",
     "No merge to master",
-    "Local Docker Desktop did not complete validation"
+    "No complete PR review with Gemini",
+    "Local web example uses Docker CLI; action execution verified separately in CI"
   ],
-  "report_pages": 51,
-  "report_pdf_sha256": "198e23a01e70a8b7a71ca99bd26aaa045f7d1e1b4c5cce8c9d0a5d7aca9de342",
-  "capture_sha256": "8dca45e7e21fd581fcf89e0bd76e3705f536e81af384ea395c944a3f89043674"
+  "report_pages": 60,
+  "report_pdf_sha256": "df482a3ff6aaf0cd8678f9b685cd092c655b81cb8be4b0d1a6ed75027e5a6e5e",
+  "capture_sha256": "8dca45e7e21fd581fcf89e0bd76e3705f536e81af384ea395c944a3f89043674",
+  "updated_at": "2026-12-07",
+  "current_branch": "configuracion/gemini",
+  "local_docker": {
+    "checkedAt": "2026-12-07T08:25:00.381Z",
+    "status": "success",
+    "steps": [
+      {
+        "command": "docker info --format {{.ServerVersion}}",
+        "exitCode": 0,
+        "errorCode": null
+      },
+      {
+        "command": "docker buildx build --load --tag idsm41/build-push-demo:local ./examples/demo",
+        "exitCode": 0,
+        "errorCode": null
+      },
+      {
+        "command": "docker run --rm idsm41/build-push-demo:local",
+        "exitCode": 0,
+        "errorCode": null
+      }
+    ]
+  },
+  "web_example": {
+    "checkedAt": "2026-12-07T11:21:12.548Z",
+    "containerId": "c16b8108168b3b517b5b096163687852fffdc43a007d630551fd3b000274fd5b",
+    "imageId": "sha256:20e0f55d566771f08810cb5f69e3c4fe08d566de9709b4f3fca5c14aee3e833d",
+    "url": "http://127.0.0.1:62552",
+    "status": "success",
+    "verification": {
+      "quantities": [
+        1,
+        2,
+        0
+      ],
+      "expectedTotal": 97,
+      "actualTotal": 97,
+      "container": "c16b8108168b"
+    }
+  },
+  "web_api_checks": "web-api-checks.json"
 }
