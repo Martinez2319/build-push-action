@@ -77,7 +77,7 @@ La primera ejecución Linux detectó nueve fallos en los casos heredados de cont
 
 `Ejecutar_Proyecto.bat` reúne lint, tipos, las 68 pruebas, compilación y demostración de consola. `Ver_Ejemplo.bat` construye y abre la [tienda de ejemplo](../examples/tienda/README.md). La tienda calcula pedidos mediante un servidor dentro de Docker y valida cantidades; no realiza ventas ni utiliza Gemini. Ambas demostraciones se ejecutan mediante Docker CLI, y se distinguen del uso de la acción en el workflow de CI.
 
-El entorno Windows se recuperó instalando WSL 3.0.5, habilitando sus componentes y reiniciando. La ejecución posterior fue aprobada. El [informe actualizado](Implementacion_Docker_Actualizada.pdf) incorpora la recuperación, los BAT, la conexión real de Gemini y capturas de los pedidos. Los resultados locales se conservan en `docs/evidencias/local-demo.json`, `web-example.json` y `web-api-checks.json`.
+El entorno Windows se recuperó instalando WSL 3.0.5, habilitando sus componentes y reiniciando. La ejecución posterior fue aprobada. El [informe actualizado, sin anexos](Implementacion_Docker_Sin_Anexos.pdf) incorpora la recuperación, los BAT, la conexión real de Gemini y capturas de los pedidos. Los resultados locales se conservan en `docs/evidencias/local-demo.json`, `web-example.json` y `web-api-checks.json`.
 
 ## Fuentes generales
 

@@ -78,8 +78,8 @@
     "No complete PR review with Gemini",
     "Local web example uses Docker CLI; action execution verified separately in CI"
   ],
-  "report_pages": 60,
-  "report_pdf_sha256": "df482a3ff6aaf0cd8678f9b685cd092c655b81cb8be4b0d1a6ed75027e5a6e5e",
+  "report_pages": 57,
+  "report_pdf_sha256": "3302632a7e053389e219add4b25f2b9343ea17c08e884b8fe2562f45ddb6a852",
   "capture_sha256": "8dca45e7e21fd581fcf89e0bd76e3705f536e81af384ea395c944a3f89043674",
   "updated_at": "2026-12-07",
   "current_branch": "configuracion/gemini",

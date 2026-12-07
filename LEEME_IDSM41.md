@@ -16,7 +16,7 @@ Esta rama contiene la implementación y documentación del proyecto de automatiz
 
 Para ver una aplicación funcionando en el navegador, abrir `Ver_Ejemplo.bat`. Construye y ejecuta una [tienda de demostración](examples/tienda/README.md) dentro de Docker y permite calcular pedidos ficticios. Es un ejemplo local adicional; no sustituye la ejecución de la acción en GitHub ni la revisión con Gemini.
 
-- [Informe profesional actualizado en PDF](docs/Implementacion_Docker_Actualizada.pdf)
+- [Informe profesional actualizado, sin anexos, en PDF](docs/Implementacion_Docker_Sin_Anexos.pdf)
 - [Alcance, instalación y arquitectura](docs/IMPLEMENTACION_IDSM41.md)
 - [Mantenimiento y responsabilidades de revisión](docs/MANTENIMIENTO_IDSM41.md)
 - [Conexión real con Gemini y límites de la prueba](docs/CONEXION_GEMINI.md)
