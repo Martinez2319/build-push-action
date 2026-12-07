@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-07T07:42:10.397Z",
+  "status": "success",
+  "model": "gemini-4-hydrogen",
+  "modelHttpStatus": 200,
+  "review": {
+    "summary": "El cambio en src/context.ts agrega una validación de versión de Docker Buildx (>=0.15.0) cuando se especifica inputs.call antes de añadir el argumento --call, pero no incluye pruebas de regresión asociadas.",
+    "findings": [
+      {
+        "file": "src/context.ts",
+        "severity": "medium",
+        "title": "Faltan pruebas de regresión para la validación de versión de inputs.call",
+        "explanation": "El cambio introduce una nueva ruta de error cuando toolkit.buildx.versionSatisfies('>=0.15.0') devuelve false y una ruta exitosa que añade '--call', pero la lista de archivos modificados no incluye pruebas unitarias que verifiquen ambos comportamientos."
+      }
+    ]
+  },
+  "supportedMethods": [
+    "generateContent",
+    "countTokens",
+    "batchGenerateContent"
+  ]
+}

@@ -51,9 +51,9 @@ No se publica automáticamente en Docker Hub ni GHCR. La acción original conser
 
 ## Revisión con inteligencia artificial
 
-Gemini se dejó preparado sin conexión por decisión del usuario. Las pruebas del módulo utilizan un proveedor simulado: demuestran validación y manejo de errores, pero no calidad de una respuesta real ni conectividad con Google.
+La entrega inicial dejó Gemini preparado sin conexión por decisión del usuario. El 7 de diciembre de 2026 se configuraron el secreto y el modelo, y se comprobó una llamada real con un fragmento de código. El resultado y sus límites se documentan en [CONEXION_GEMINI.md](CONEXION_GEMINI.md). Las pruebas unitarias del módulo siguen utilizando un proveedor simulado.
 
-Para activarlo posteriormente:
+Para revisar un pull request (los pasos 1 y 2 ya están completados en esta copia):
 
 1. Agregar el secreto de Actions `GEMINI_API_KEY` en esta copia.
 2. Agregar la variable de Actions `GEMINI_MODEL` con un identificador de modelo disponible y compatible con `generateContent` y salida JSON estructurada.
