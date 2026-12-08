@@ -18,6 +18,6 @@ El resultado se guarda en `artifacts/web-example.json`, incluido el identificado
 
 ## Relación con el proyecto
 
-Esta tienda es una aplicación de demostración añadida para ver una imagen en funcionamiento. La construcción local del BAT utiliza Docker CLI. La acción original Build Push Action permite automatizar una construcción equivalente desde un workflow de GitHub; este ejemplo no afirma que se haya ejecutado un nuevo workflow de la tienda. Tampoco utiliza Gemini: la prueba de conexión del revisor de código es independiente.
+Esta tienda es una aplicación de demostración añadida para ver una imagen en funcionamiento. La construcción local del BAT utiliza Docker CLI. Además, el 8 de diciembre de 2026, el [run 48188738731](https://github.com/Martinez2319/build-push-action/actions/runs/48188738731) construyó la tienda utilizando nuestra propia acción (`uses: ./`) y aprobó las comprobaciones de página, pedidos de $97 y $146, pedido vacío y rechazo de cantidad negativa. El contenedor del runner se detiene al finalizar la prueba; la demostración local se abre con el BAT. La tienda no utiliza Gemini: su prueba de conexión es independiente.
 
 La imagen ejecuta Node.js como usuario sin privilegios y no necesita dependencias de npm. Las rutas `/api/estado` y `/api/cotizar` permiten comprobar el servidor y el cálculo respectivamente.

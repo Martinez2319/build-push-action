@@ -6,11 +6,12 @@ Esta rama contiene la implementación y documentación del proyecto de automatiz
 
 - **68 pruebas aprobadas**, lint, TypeScript y coherencia de la distribución.
 - Dockerfile validado y **contenedor construido y ejecutado mediante esta misma acción**.
+- **Tienda construida con esta acción en GitHub y cinco comprobaciones HTTP aprobadas**: página, pedidos de $97 y $146, pedido vacío y rechazo de cantidad negativa.
 - Diagnóstico de compatibilidad de `call` mejorado y cinco regresiones nuevas.
 - Entorno de pruebas corregido para aislar el SHA real del evento de GitHub.
 - Revisor con Gemini probado con respuestas simuladas y **conexión real comprobada el 7 de diciembre de 2026**. La prueba envió un fragmento de código y recibió una revisión JSON validada; no equivale a revisar un PR completo.
 
-[Ver la ejecución aprobada](https://github.com/Martinez2319/build-push-action/actions/runs/47539363105).
+[Ver la ejecución más reciente aprobada, incluida la tienda](https://github.com/Martinez2319/build-push-action/actions/runs/48188738731).
 
 ## Documentación
 
@@ -23,7 +24,7 @@ Para ver una aplicación funcionando en el navegador, abrir `Ver_Ejemplo.bat`. C
 - [Resultado registrado y límites de la evidencia](docs/evidencias/resultado.json)
 - [Captura real del run](docs/evidencias/github-run-capture.png)
 
-El commit del CI principal comprobado es `a5673c4336ab16fab67fd10fa1b9912ddc0704dd`. La conexión con Gemini se ejecutó sobre `710464821e392f36dd1a42c691323868c5928048`, en `configuracion/gemini`. El informe actualizado distingue esos resultados de las demostraciones locales añadidas. El primer run fallido se conserva en el historial.
+El CI inicial comprobó `a5673c4336ab16fab67fd10fa1b9912ddc0704dd`. El 8 de diciembre de 2026, el run `48188738731` comprobó `1603292aa0f69e4befa75569b217583490760aaa`, incluidas las 68 pruebas y la tienda construida con `uses: ./`. La conexión con Gemini se ejecutó por separado sobre `710464821e392f36dd1a42c691323868c5928048`. Los informes anteriores identifican sus propias ejecuciones; las evidencias nuevas se conservan en `docs/evidencias/web-github-ci.json` y `web-github-run.json`.
 
 ## Repetir las comprobaciones
 

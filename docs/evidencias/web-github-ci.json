@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-12-08T23:40:17.704Z",
+  "status": "success",
+  "checks": [
+    {
+      "name": "Web page served by container",
+      "httpStatus": 200
+    },
+    {
+      "name": "One coffee and two breads",
+      "quantities": [
+        1,
+        2,
+        0
+      ],
+      "httpStatus": 200,
+      "total": 97
+    },
+    {
+      "name": "Two coffees and two breads",
+      "quantities": [
+        2,
+        2,
+        0
+      ],
+      "httpStatus": 200,
+      "total": 146
+    },
+    {
+      "name": "Empty order",
+      "quantities": [
+        0,
+        0,
+        0
+      ],
+      "httpStatus": 200,
+      "total": 0
+    },
+    {
+      "name": "Reject a negative quantity",
+      "quantities": [
+        -1,
+        2,
+        0
+      ],
+      "httpStatus": 400,
+      "total": null
+    }
+  ],
+  "container": "79eb434ef170"
+}

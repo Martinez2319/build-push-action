@@ -1,0 +1,14 @@
+{
+  "web_checks": 5,
+  "commit": "1603292aa0f69e4befa75569b217583490760aaa",
+  "run_id": 48188738731,
+  "job_id": 147910657621,
+  "unit_tests": {
+    "failed": 0,
+    "passed": 68
+  },
+  "conclusion": "success",
+  "run_url": "https://github.com/Martinez2319/build-push-action/actions/runs/48188738731",
+  "web_built_with": "uses: ./",
+  "scope": "CI validation and container execution; not a public web deployment"
+}
