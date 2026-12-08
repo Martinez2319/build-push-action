@@ -2,7 +2,7 @@ name: IDSM41 - Validacion e imagen real
 
 on:
   push:
-    branches: ['master', 'mejoras/**']
+    branches: ['master', 'mejoras/**', 'configuracion/gemini']
     paths-ignore: ['docs/**', '*.md']
   pull_request:
   workflow_dispatch:
@@ -59,6 +59,30 @@ jobs:
           printf 'imageid=%s\ndigest=%s\n' "$IMAGE_ID" "$IMAGE_DIGEST" > artifacts/image.txt
           docker buildx version > artifacts/buildx-version.txt
           docker image inspect idsm41/build-push-demo:test > artifacts/image-inspect.json
+      - name: Build and load web example with this action
+        id: web
+        uses: ./
+        with:
+          context: ./examples/tienda
+          load: true
+          tags: idsm41/tienda-ejemplo:ci
+      - name: Start the web example
+        env:
+          WEB_IMAGE_ID: ${{ steps.web.outputs.imageid }}
+          WEB_IMAGE_DIGEST: ${{ steps.web.outputs.digest }}
+        run: |
+          docker run --detach --rm --name idsm41-web-check --publish 127.0.0.1::8080 idsm41/tienda-ejemplo:ci
+          echo "WEB_EXAMPLE_URL=http://$(docker port idsm41-web-check 8080/tcp)" >> "$GITHUB_ENV"
+          printf 'imageid=%s\ndigest=%s\n' "$WEB_IMAGE_ID" "$WEB_IMAGE_DIGEST" > artifacts/web-image.txt
+      - name: Verify actual web page and order API
+        run: node scripts/verify-web-example.mjs
+      - name: Preserve web container logs and stop the example
+        if: always()
+        run: |
+          mkdir -p artifacts
+          docker logs idsm41-web-check > artifacts/web-container.log 2>&1 || true
+          docker inspect idsm41-web-check > artifacts/web-container-inspect.json 2>/dev/null || true
+          docker rm --force idsm41-web-check || true
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
