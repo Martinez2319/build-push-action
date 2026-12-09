@@ -32,7 +32,7 @@ Los checks validan la configuración antes de construir. Las construcciones carg
 2. Mostrar la diferencia entre validar, construir y ejecutar.
 3. Abrir el run aprobado y los pasos de comprobación de Build y Bake.
 4. Mostrar el paso de salida y descargar el artefacto.
-5. Repetir con `Run workflow` sobre esa rama si lo solicita el docente.
+5. Abrir el run aprobado y repetir con `Re-run all jobs` si lo solicita el docente. El YAML también declara `workflow_dispatch`, cuya disponibilidad manual depende de la presencia del workflow en la rama predeterminada; no es necesaria para repetir el run existente.
 
 El reporte documenta la ejecución técnica; no sustituye la revisión presencial. Los resultados se fecharon con su ejecución real y no con la fecha de entrega original de la consigna.
 
