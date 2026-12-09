@@ -1,0 +1,69 @@
+name: IDSM41 - Validacion Build y Bake
+
+on:
+  push:
+    branches: ['configuracion/gemini', 'mejoras/**']
+    paths:
+      - '.github/workflows/idsm41-build-bake.yml'
+      - 'examples/demo/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Obtener el codigo del repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Preparar Docker Buildx
+        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e
+      - name: Registrar entorno y configuracion
+        run: |
+          mkdir -p artifacts
+          git rev-parse HEAD | tee artifacts/commit.txt
+          docker buildx version | tee artifacts/buildx-version.txt
+          docker buildx bake -f examples/demo/docker-bake.hcl --print | tee artifacts/bake-config.json
+      - name: Comprobar compilacion con Docker Build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: ./examples/demo
+          call: check
+      - name: Comprobar compilacion con Docker Bake
+        uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7
+        with:
+          files: ./examples/demo/docker-bake.hcl
+          targets: validate-demo
+      - name: Construir imagen con Docker Build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: ./examples/demo
+          load: true
+          tags: idsm41/validacion-build:test
+      - name: Construir imagen con Docker Bake
+        uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7
+        with:
+          files: ./examples/demo/docker-bake.hcl
+          targets: demo
+      - name: Ejecutar el codigo y mostrar la salida
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected='Build Push Action IDSM41: imagen construida y ejecutada correctamente.'
+          docker run --rm idsm41/validacion-build:test | tee artifacts/build-output.txt
+          grep -Fx "$expected" artifacts/build-output.txt
+          docker run --rm idsm41/validacion-bake:test | tee artifacts/bake-output.txt
+          grep -Fx "$expected" artifacts/bake-output.txt
+          docker image inspect idsm41/validacion-build:test idsm41/validacion-bake:test > artifacts/images.json
+          printf '## Validacion Build y Bake aprobada\n\n' >> "$GITHUB_STEP_SUMMARY"
+          printf '| Ruta | Comprobacion | Construccion | Ejecucion |\n|---|---|---|---|\n| Docker Build | Aprobada | Aprobada | Salida verificada |\n| Docker Bake | Aprobada | Aprobada | Salida verificada |\n\n' >> "$GITHUB_STEP_SUMMARY"
+          printf 'Salida real de ambos contenedores:\n\n```text\n%s\n```\n' "$expected" >> "$GITHUB_STEP_SUMMARY"
+      - name: Conservar evidencias
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: idsm41-build-bake-${{ github.run_id }}
+          path: artifacts/
+          retention-days: 30
