@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "run_id": 48284599012,
+  "job_id": 148235769927,
+  "run_url": "https://github.com/Martinez2319/build-push-action/actions/runs/48284599012",
+  "commit": "78d908f27207033d5abd840d6e713c13179fb755",
+  "conclusion": "success",
+  "buildx": "v0.39.1",
+  "build_checks": "success",
+  "bake_checks": "success",
+  "build_image": "success",
+  "bake_image": "success",
+  "executed_containers": 2,
+  "expected_output": "Build Push Action IDSM41: imagen construida y ejecutada correctamente.",
+  "artifact_id": 16273427480,
+  "artifact_name": "idsm41-build-bake-48284599012",
+  "artifact_sha256": "72599a2af09e421084112507059ca801c06510748931b251439c4438b37b9753",
+  "artifact_retention_days": 30,
+  "classroom_review": "pending teacher review",
+  "public_deployment": false
+}
